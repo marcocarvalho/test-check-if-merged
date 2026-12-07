@@ -1,0 +1,13 @@
+name: Check if branch is merged to staging
+on:
+  push:
+    branches-ignore:
+      - 'master'
+jobs:
+  check-if-merged:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read   # compare commits
+      actions: write   # list and re-run failed runs of this workflow
+    steps:
+    - uses: CareMessagePlatform/check-if-merged@v3-beta
